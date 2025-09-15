@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Satyajit Ray - A Tribute</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.9.1/jquery.min.js"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        
+        /* Scroller Styles */
+        #scroller-container {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        #scroller {
+            width: 75%;
+            height: 150px;
+            padding: 50px 0;
+            perspective: 500px;
+            position: relative;
+        }
+
+        #scroller .item {
+            width: 100%;
+            display: block;
+            position: absolute;
+            border-radius: 10px;
+            box-shadow: 0 0 15px rgba(0,0,0,0.5);
+            transition: all 0.4s ease-in-out;
+            z-index: 0;
+            cursor: pointer;
+        }
+
+        #scroller .item img {
+            display: block;
+            width: 100%;
+            height: auto;
+            border-radius: 10px;
+            /* Added for zoom effect */
+            transition: transform 0.3s ease-in-out;
+        }
+        
+        #scroller .item img:hover {
+            transform: scale(1.1);
+        }
+        
+        /* Responsive Scroller Transforms */
+        @media (min-width: 640px) {
+            #scroller {
+                width: 350px;
+            }
+            #scroller .item {
+                width: 350px;
+            }
+            #scroller .left {
+                transform: rotateY(25deg) translateX(-220px) skewY(-5deg) scale(0.4, 0.6);
+            }
+
+            #scroller .middle {
+                transform: rotateY(0deg) translateX(0) scale(1);
+            }
+
+            #scroller .right {
+                transform: rotateY(-25deg) translateX(220px) skewY(5deg) scale(0.4, 0.6);
+            }
+
+            #scroller .left-hidden {
+                opacity: 0;
+                z-index: -1;
+                transform: rotateY(25deg) translateX(-300px) skewY(-5deg) scale(0.3, 0.5);
+            }
+
+            #scroller .right-hidden {
+                opacity: 0;
+                z-index: -1;
+                transform: rotateY(-25deg) translateX(300px) skewY(5deg) scale(0.3, 0.5);
+            }
+        }
+        
+        .nav {
+            position: absolute;
+            width: 100%;
+            height: 30px;
+            top: 170px;
+            z-index: 2;
+            display: none;
+        }
+        
+        @media (min-width: 640px) {
+            .nav {
+                width: 350px;
+                top: 120px;
+            }
+        }
+        
+        .prev, .next {
+            position: absolute;
+            display: block;
+            height: 30px;
+            width: 30px;
+            background-color: rgba(0,0,0,0.85);
+            border-radius: 15px;
+            color: #E4E4E4;
+            bottom: 15px;
+            text-align: center;
+            line-height: 26px;
+            cursor: pointer;
+            box-shadow: inset 0 0 0 1px rgba(255,255,255,0.5), 0 0 0 1px rgba(0,0,0,0.7);
+        }
+
+        .prev {
+            left: 15px;
+        }
+
+        .next {
+            right: 15px;
+        }
+
+        .prev:hover, .next:hover {
+            box-shadow: inset 0 0 0 2px rgba(255,255,255,0.5), 0 0 0 1px rgba(0,0,0,0.7);
+        }
+    </style>
+</head>
+<body class="bg-gray-900 text-gray-100 antialiased leading-relaxed">
+    <div class="container mx-auto px-4 py-16 flex flex-col items-center text-center max-w-4xl">
+
+        <h1 class="text-5xl md:text-6xl font-extrabold tracking-tight mb-2">Satyajit Ray</h1>
+        <p class="text-lg md:text-xl text-gray-400 font-medium mb-12">1921 - 1992</p>
+
+        <div class="w-full rounded-2xl overflow-hidden shadow-2xl mb-8">
+            <img src="https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcT6-DyZ90xQGXH-4G3A3VI4SfSyZmyELr2DvBw6g0ZJTZx-fwjitKmxGXpiQWSB-nFOWMdDhZeog0xZcxMAkd1E1icXV6-g3cwQqoOftg"
+                 alt="Satyajit Ray in a pensive moment"
+                 class="w-full h-auto object-cover opacity-80 transition-opacity duration-300 hover:opacity-100">
+        </div>
+
+        <div class="w-full text-center mb-16">
+            <p class="text-lg md:text-xl italic font-light text-gray-300">
+                "The only way to survive is to go on being a human being."
+            </p>
+        </div>
+
+        <div class="w-full text-left mt-16">
+            <h2 class="text-3xl md:text-4xl font-bold tracking-tight text-center mb-6">Biography</h2>
+            <p class="text-base md:text-lg text-gray-300 mb-6">
+                Satyajit Ray was an Indian filmmaker, screenwriter, documentary filmmaker, author, essayist, lyricist, magazine editor, illustrator, calligrapher, and music composer. Widely regarded as one of the greatest auteurs of world cinema, he is celebrated for his profound humanism and his ability to capture the nuances of Indian society with a poetic lens.
+            </p>
+            <p class="text-base md:text-lg text-gray-300 mb-6">
+                Ray's cinematic journey began with the "Apu Trilogy" (`Pather Panchali`, `Aparajito`, and `Apur Sansar`), which won him international acclaim and established him as a key figure of the parallel cinema movement in India. His films often explored the complexities of human relationships, social hierarchies, and the tension between tradition and modernity.
+            </p>
+            <p class="text-base md:text-lg text-gray-300">
+                Over his career, Ray directed 36 films, earning numerous awards, including 32 Indian National Film Awards, a Golden Lion at the Venice Film Festival, a Golden Bear at the Berlin Film Festival, and the prestigious Academy Honorary Award in 1992 for his lifetime achievement. His body of work continues to influence filmmakers globally, solidifying his legacy as a timeless master of cinema.
+            </p>
+        </div>
+        
+        <div class="w-full text-left mt-16">
+            <h2 class="text-3xl md:text-4xl font-bold tracking-tight text-center mb-6">Notable Film Series</h2>
+            <ul class="list-disc list-inside space-y-4 text-base md:text-lg text-gray-300">
+                <li>
+                    <strong class="text-gray-100">The Apu Trilogy</strong> (1955-1959): Ray's breakthrough trilogy following Apu from childhood to adulthood, considered among cinema's greatest achievements.
+                </li>
+                <li>
+                    <strong class="text-gray-100">The Calcutta Trilogy</strong> (1970-1975): A trilogy exploring contemporary urban life and the challenges of modern Bengali society.
+                </li>
+            </ul>
+        </div>
+
+        <div class="w-full text-left mt-16">
+            <h2 class="text-3xl md:text-4xl font-bold tracking-tight text-center mb-6">Filmmaker and Composer</h2>
+            <p class="text-base md:text-lg text-gray-300 mb-6">
+                Ray's genius extended beyond directing and writing; he was also a masterful **music composer**. From 1961's `Teen Kanya` onwards, he composed the scores for all his films, meticulously crafting music that perfectly complemented the on-screen narrative and emotional depth. 
+            </p>
+            <p class="text-base md:text-lg text-gray-300">
+                His compositions, often blending classical Indian motifs with Western orchestral arrangements, were integral to his storytelling. He believed music should not be a mere accompaniment but an essential element of the film, enhancing the mood and psychological state of the characters.
+            </p>
+            </div>
+        </div>
+    
+            <div class="w-center text-left mt-16 text-center"> 
+            <h2 class="text-3xl md:text-4xl font-bold tracking-tight mb-6">Pov: That He is a legend</h1>
+            
+                <audio src="assets/feluda_theme.mp3" controls class="mt-6 w-full rounded-lg shadow-lg"></audio>
+            <p>Feluda Theme song</p>
+            
+            <audio src="assets/Goopy And Baghas Magic (PenduJatt.Com.Se).mp3" controls class="mt-6 w-full rounded-lg shadow-lg"></audio>
+            <p>Goopy and Baghas Magic</p>
+            
+            <audio src="assets/Title Music Teen Kanya (PenduJatt.Com.Se).mp3" controls class="mt-6 w-full rounded-lg shadow-lg"></audio>
+            <p>Title Music Teen Kanya</p>
+            
+            <audio src="assets/The Fateful Night - Monihara (PenduJatt.Com.Se).mp3" controls class="mt-6 w-full rounded-lg shadow-lg"></audio>
+            <p>The Fateful Night - Monihara</p>
+            
+            <audio src="assets/Camels And Train (PenduJatt.Com.Se).mp3" controls class="mt-6 w-full rounded-lg shadow-lg"></audio>
+            <p>Camels And Train - Sonar Kella (action scene)</p>
+            </div>
+        
+        <div class="w-full mt-16 text-center">
+            <h2 class="text-3xl md:text-4xl font-bold tracking-tight mb-6">The Master of Art</h2>
+            <div id="scroller-container">
+                <div id="scroller">
+                    <a class="item" href="#"><img src="https://upload.wikimedia.org/wikipedia/en/e/ed/The-Music-Room-poster.jpg" alt="The Music Room Movie Poster" /></a>
+
+                    <a class="item" href="#"><img src="https://upload.wikimedia.org/wikipedia/en/e/e0/Hirak_Rajar_Deshe_poster.jpg" alt="Satyajit Ray Book Cover" /></a>
+                     
+                    <a class="item" href="#"><img src="https://www.tallengestore.com/cdn/shop/products/Design_sketches_for_Goopy_Gayn_Bagha_Bayn_-_Satyajit_Ray_b4c27d1c-38a9-42a9-8518-edc1767f71a0.jpg?v=1569493998" alt="Goopy Gyne Bagha Bayn Sketches" /></a>
+                    
+                    <a class="item" href="#"><img src="https://m.media-amazon.com/images/I/61HO0Kjg81L._UF894,1000_QL80_.jpg" /></a>
+                    
+                    <a class="item" href="#"><img src="https://www.tallengestore.com/cdn/shop/products/Pather_Panchali_Trilogy_Poster_-_Aparajito_-_Satyajit_Ray_Collection_f365e1c6-4144-40b7-8ee9-d228bfb471f5.jpg?v=1540965551" alt="The World of Apu Movie Poster" /></a>
+                    
+                    <a class="item" href="#"><img src="https://m.media-amazon.com/images/I/81zprF5xJ7L._UF894,1000_QL80_.jpg" alt="Satyajit Ray Book Cover" /></a>
+                    
+                    <a class="item" href="#"><img src="https://upload.wikimedia.org/wikipedia/en/5/56/Sonar_Kella_book_front_cover.jpg" alt="Devi Movie Poster" /></a>
+                    
+                    <a class="item" href="#"><img src="https://www.tallengestore.com/cdn/shop/products/Bengali_Movie_Art_Poster_-_Goopy_Gayen_Bagha_Bayen_-_Satyajit_Ray_Collection_14021f60-9faa-428b-9961-a900a2253c9e.jpg?v=1570091344" alt="Goopy Gayen Bagha Bayen Poster"/></a>
+                    
+                    <a class="item" href="#"><img src="https://upload.wikimedia.org/wikipedia/en/2/21/Feluda_and_Topshe.jpg" alt="Feluda and Topshe illustration" /></a>
+                    
+                    <a class="item" href="#"><img src="https://upload.wikimedia.org/wikipedia/en/e/e7/CharulataG.jpg" alt="Charulata poster" /></a>
+                    
+                    <a class="item" href="#"><img src="https://www.tallengestore.com/cdn/shop/files/ShonkurKandokarkhanabySatyajitRoy-BengaliBookCover.jpg?v=1684144684" alt="Satyajit Ray Portrait" /></a>
+                    
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        var itemPositions = [];
+        var numberOfItems = $('#scroller .item').length;
+
+        function assignPositions() {
+            for (var i = 0; i < numberOfItems; i++) {
+                if (i === 0) {
+                    itemPositions[i] = 'left-hidden';
+                } else if (i === 1) {
+                    itemPositions[i] = 'left';
+                } else if (i === 2) {
+                    itemPositions[i] = 'middle';
+                } else if (i === 3) {
+                    itemPositions[i] = 'right';
+                } else {
+                    itemPositions[i] = 'right-hidden';
+                }
+            }
+            $('#scroller .item').each(function(index) {
+                $(this).addClass(itemPositions[index]);
+            });
+        }
+
+        function scroll(direction) {
+            if (direction === 'prev') {
+                itemPositions.push(itemPositions.shift());
+            } else if (direction === 'next') {
+                itemPositions.unshift(itemPositions.pop());
+            }
+            $('#scroller .item').removeClass('left-hidden left middle right right-hidden').each(function(index) {
+                $(this).addClass(itemPositions[index]);
+            });
+        }
+
+        $(document).ready(function() {
+            assignPositions();
+            var autoScroll = window.setInterval(function() { scroll('next'); }, 4000);
+        });
+        </script>
+    </script>
+</body>
+</html>
